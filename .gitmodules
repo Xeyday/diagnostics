@@ -1,0 +1,9 @@
+[submodule "dependencies/xeyday/fundamentals"]
+	path = dependencies/xeyday/fundamentals
+	url = https://github.com/Xeyday/fundamentals
+[submodule "dependencies/fixed_string"]
+	path = dependencies/fixed_string
+	url = https://github.com/unterumarmung/fixed_string.git
+[submodule "dependencies/libassert"]
+	path = dependencies/libassert
+	url = https://github.com/jeremy-rifkin/libassert
