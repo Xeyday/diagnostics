@@ -20,13 +20,28 @@ jobs:
       fail-fast: false
       matrix:
         platform:
-        - { name: Windows, os: windows-2025-vs2026,   arch: x86,   }
-        - { name: Windows, os: windows-2025-vs2026,   arch: x64,   }
-        - { name: Windows, os: windows-11-vs2026-arm, arch: ARM64, }
+        - { name: Windows,  os: windows-2025-vs2026,   arch: x86,   }
+        - { name: Windows,  os: windows-2025-vs2026,   arch: x64,   }
+        - { name: Windows,  os: windows-11-vs2026-arm, arch: ARM64, }
+        - { name: Ubuntu,   os: ubuntu-26.04,          arch: x64, }
+        - { name: Ubuntu,   os: ubuntu-26.04-arm,      arch: arm64, }
+        - { name: Fedora,   os: ubuntu-latest,         arch: x86_64, container: 'fedora:latest', }
+        - { name: Fedora,   os: ubuntu-26.04-arm,      arch: aarch64,container: 'fedora:latest', }
+        - { name: macOS 26, os: macos-26-intel,        arch: x64, }
+        - { name: macOS 26, os: macos-26, threads: 3,  arch: arm64, }
+        - { name: macOS 27, os: xcode-27, threads: 3,  arch: arm64, }
 
         configuration: [Debug, Release]
 
     steps:
+    - name: Install Fedora packages
+      if: ${{ startsWith(matrix.platform.name, 'Fedora') }}
+      run: dnf install -y git gcc gcc-c++ rpmdevtools cmake
+
+    - name: Install macOS packages
+      if: ${{ startsWith(matrix.platform.name, 'macOS') }}
+      run: brew install cmake
+
     - uses: actions/checkout@main
       with:
         submodules: recursive
